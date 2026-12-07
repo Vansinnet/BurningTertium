@@ -4,22 +4,22 @@
     {
       "stock": "bundle/data/51/51f7e0e66641669b",
       "file": "payload/redirect/51f7e0e66641669b.btmat",
-      "sha256": "755d068810e6c2d12cc2ab3bda7b9bbf568e8a3433812739a4e81d45aae80994"
+      "sha256": "a99f3b0864046d6dd4b8d99bfd583add3eb5502eede70e5a2bb2734361222078"
     },
     {
       "stock": "bundle/data/59/59c4260bff372016",
       "file": "payload/redirect/59c4260bff372016.btmat",
-      "sha256": "774dfaee4e6cca1854734bd3cfeb6eb446664a5cf7c62a068e66e1ecd1538ea7"
+      "sha256": "cef63bcab50213666bfd647b314e3178f9eb320a2b8df972a23350ca45b274db"
     },
     {
       "stock": "bundle/data/97/97b5490a85966a77",
       "file": "payload/redirect/97b5490a85966a77.btmat",
-      "sha256": "c10bc31ad4c607442fd0d81d4d1ff91a35cadc990b17d9003e100df731b0d93a"
+      "sha256": "bc7ca1eed3609088a04625ac5016a3fb8a99a3649a104c07bcda85dcdef8b374"
     },
     {
       "stock": "bundle/data/ba/bacd9b3be2a4c57f",
       "file": "payload/redirect/bacd9b3be2a4c57f.btmat",
-      "sha256": "aa1f03fa12d52ee36f9f65f4c50419105421dc2b0dc333e7d47055ff07bbe568"
+      "sha256": "8e83aa086c799fac67650387c4e65ad190121a91fda4a560af03f3a2a75e3924"
     }
   ],
   "virtual_dirs": []

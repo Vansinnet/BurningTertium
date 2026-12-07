@@ -2,7 +2,7 @@
 
 ## Rebuilding the materials after a game update — 2026-10-27
 
-Status 2026-12-07, Dauntless patch (game build 27094492): `reforge verify` matches 0 of 4, and `rebuild_hologram.py` stops at "material version 68 is new". Not rebuilt yet (the user deferred the format work); players see the stock hologram.
+Darktide 1.14.0 (Dauntless patch, game build 27094492, 2026-12-07): material format 68 and shader format 45, both laid out as before; the grid's two colour programs became one at frames 1/11 (28 frames became 24). `rebuild_hologram.py` accepts both and rebuilt all four materials (`f7e7282d…` bottom, `98b4fdb0…` side, `5e979bff…` city, `0ce05b64…` grid); a second run is byte-identical; `reforge verify`: 4 of 4. Not seen in game yet.
 
 Darktide 1.13.0 (2026-09-29) rebuilt all four hologram materials: material format 61 became
 62, `hologram_bottom` gained a scalar variable ahead of `base_color`, and every shader program
@@ -20,7 +20,7 @@ not be rerun.
 It reads the stock streams from the game, recolours `base_color` (and the city's
 `material_variable_046f8451`) by name hash in the variable table, mirrors the city pixel
 program's two hardcoded green terms (frames 1 and 9, matched by their constant triples, not by
-SSA names), turns the grid's two colour programs red (frames 1/13 and 3/15), recompiles with
+SSA names), turns the grid's colour program red (frames 1/11; two programs at 1/13 and 3/15 before 1.14.0), recompiles with
 DXC (tools/dxc, Microsoft's release; v1.9.2609 used here), checks that each no-op rebuild
 disassembles to the stock function and that the edit differs only as intended, repacks the
 frames as stored frames and pins the new stock hashes with `reforge add`. It stops on a new

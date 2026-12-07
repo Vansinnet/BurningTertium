@@ -12,8 +12,9 @@ It reads the stock material streams named in reforge.json, applies the same edit
   colour) in the material's variable block.
 * `hologram` frames 1 and 9 (the city pixel program): the hardcoded green bottom gradient and
   fake light swap their red and green operands (RESEARCH.md, red-mirrored pixel program).
-* `hologram_grid` frames 1/13 and 3/15 (the two grid colour pixel programs): the colour output
-  becomes the brightest channel in red with a little green and blue.
+* `hologram_grid` frames 1/11 (the grid colour pixel program; Darktide 1.14.0 merged the two
+  programs that sat at frames 1/13 and 3/15 before): the colour output becomes the brightest
+  channel in red with a little green and blue.
 
 Every step checks its anchors and stops on anything unexpected (a new material version, a
 moved pass slot, a changed instruction pattern); that is the point to read RESEARCH.md again.
@@ -45,8 +46,8 @@ from inspect_hologram import murmur64  # noqa: E402
 
 GAME = Path(r"D:\Steam\steamapps\common\Warhammer 40,000 DARKTIDE")
 DXC = Path(os.environ.get("BT_DXC", WORKSPACE / "tools/dxc/bin/x64"))
-KNOWN_VERSIONS = {61, 62}
-SHADER_VERSION = 43
+KNOWN_VERSIONS = {61, 62, 68}
+SHADER_VERSIONS = {43, 45}
 VECTOR3 = 2
 
 # Mirrors the hub city's two hardcoded green terms (bottom gradient and fake light): each
@@ -66,7 +67,7 @@ MATERIALS = (
      "colors": {"base_color": (0.15, 0.0075, 0.003), "material_variable_046f8451": (0.3, 0.015, 0.006)},
      "shaders": {(1, 9): "mirror_green"}},
     {"name": "hologram_grid", "stock": "bundle/data/59/59c4260bff372016",
-     "colors": {}, "shaders": {(1, 13): "red_output", (3, 15): "red_output"}},
+     "colors": {}, "shaders": {(1, 11): "red_output"}},
 )
 
 
@@ -275,7 +276,7 @@ def shader_layout(data, oodle):
     shader = data[so:tail]
     head = struct.unpack_from("<12I", shader)
     group, group_size, start, device_size = head[8:12]
-    need(head[0] == SHADER_VERSION and group + group_size <= start and
+    need(head[0] in SHADER_VERSIONS and group + group_size <= start and
          head[5] == (start + device_size + 3) & ~3 and len(shader) % 16 == 0, "unexpected shader layout")
     need(not any(shader[start + device_size:head[5]]), "unknown pre-default padding")
     return shader, start, device_size, head[5], device_frames(shader, start, device_size, oodle)
