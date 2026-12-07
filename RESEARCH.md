@@ -2,6 +2,8 @@
 
 ## Rebuilding the materials after a game update — 2026-10-27
 
+Status 2026-12-07, Dauntless patch (game build 27094492): `reforge verify` matches 0 of 4, and `rebuild_hologram.py` stops at "material version 68 is new". Not rebuilt yet (the user deferred the format work); players see the stock hologram.
+
 Darktide 1.13.0 (2026-09-29) rebuilt all four hologram materials: material format 61 became
 62, `hologram_bottom` gained a scalar variable ahead of `base_color`, and every shader program
 was recompiled. Reforge refused all four redirects (`reforge verify`: 0 of 4), so 1.2.0 showed
