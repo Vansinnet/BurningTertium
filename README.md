@@ -72,7 +72,9 @@ it with that trial's rollback before using this version.
 ## Compatibility
 
 Reforge serves four hologram material streams and does not edit them on
-disk. Version 1.2.2 ships Reforge library 3, which serves replaced game files
+disk. Version 1.2.3 rebuilds the four materials for Darktide 1.14 (the game
+changed their file formats and merged the grid's two colour programs); it was
+checked offline only (`reforge verify`: 4 of 4 on 1.14.1). Version 1.2.2 ships Reforge library 3, which serves replaced game files
 as soon as the mod loads; it was tested offline only. Version 1.2.1 was tested in game on Darktide 1.13.3: `/reforge` reported
 the four materials active and the red hologram burned. Version 1.2.0 was tested in game together with RainbowBarrels
 and RainbowFlame: `/reforge` reported the four materials active and the red
